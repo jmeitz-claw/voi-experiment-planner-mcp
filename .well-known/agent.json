@@ -1,0 +1,76 @@
+{
+  "name": "VOI / Active Experiment Planner",
+  "description": "Deterministic value-of-information and optimal experimental design engine for agents that must decide which experiment or probe to run next. Agents submit mutually exclusive hypotheses with priors, candidate actions with utilities, candidate experiments with outcome likelihoods, cost, and latency, optional design candidates, agents, and a budget. The runtime returns the baseline decision value and expected value of perfect information (EVPI), expected value of sample information (EVSI) and expected information gain for each experiment, a ranking and recommendation, a lazy-greedy batch under budget and latency limits, a D-optimal or A-optimal design, agent assignments in parallel waves, and a deterministic explanation, with a canonical SHA-256. It is not a language model and does not run experiments; it applies fixed calculations to what agents submit. Every call is stateless: all input is sent in one request and nothing is kept between calls. A free local stdio MCP server is included in the GitHub repository. This card is a discovery document. The hosted service is reached through the Apify MCP server or the Apify REST API listed in supportedInterfaces, using the Actor balmy_carving/pptx-visual-layout-qa-verifier with mode \"experiment-plan\"; it does not expose a native A2A protocol endpoint.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier",
+      "protocolBinding": "MCP-STREAMABLE-HTTP",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://api.apify.com/v2/actors/balmy_carving~pptx-visual-layout-qa-verifier/run-sync-get-dataset-items",
+      "protocolBinding": "APIFY-REST",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "balmy_carving",
+    "url": "https://apify.com/balmy_carving"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://github.com/jmeitz-claw/voi-experiment-planner-mcp",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "apifyBearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "Apify API token. MCP clients can use Apify OAuth sign-in instead."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "apifyBearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "experiment-plan",
+      "name": "Plan the next experiments by value of information",
+      "description": "Runs the requested VOI and design operations over one set of hypotheses, actions, experiments, design candidates, agents, and budget, and returns EVPI, EVSI, information gain, ranking, batch, design, wave allocation, explanation, and result_sha256. Hosted price: $0.10 per successful call on the Free tier (experiment-plan; $0.09 Bronze, $0.08 Silver, $0.07 Gold) plus the Actor start event. Invalid input is not charged.",
+      "tags": [
+        "value-of-information",
+        "experiment-design",
+        "evpi",
+        "evsi",
+        "information-gain",
+        "d-optimal",
+        "active-learning",
+        "multi-agent"
+      ],
+      "examples": [
+        "{\"mode\": \"experiment-plan\", \"hypotheses\": [{\"id\": \"h1\", \"prior\": 0.5}, {\"id\": \"h2\", \"prior\": 0.5}], \"actions\": [{\"id\": \"act-a\", \"utility\": {\"h1\": 1, \"h2\": 0}}, {\"id\": \"act-b\", \"utility\": {\"h1\": 0, \"h2\": 1}}], \"experiments\": [{\"id\": \"binary-symmetric\", \"cost\": 0.5, \"latency\": 1.0, \"outcomes\": [{\"id\": \"neg\", \"likelihood\": {\"h1\": 0.2, \"h2\": 0.8}}, {\"id\": \"pos\", \"likelihood\": {\"h1\": 0.8, \"h2\": 0.2}}]}], \"operations\": [\"compute_evpi\", \"score_experiment_evsi\"]}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}
