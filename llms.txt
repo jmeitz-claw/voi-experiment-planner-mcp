@@ -1,0 +1,28 @@
+# VOI / Active Experiment Planner
+
+Deterministic value-of-information and optimal experimental design engine for agents choosing the next experiment or probe. Agents submit hypotheses with priors, actions with utilities, experiments with outcome likelihoods, cost, and latency, and optionally design candidates, agents, and a budget. The runtime returns the baseline decision value and EVPI, EVSI and expected information gain per experiment, a ranking and recommendation, a lazy-greedy batch under budget and latency limits, a D-optimal or A-optimal design, agent assignments in parallel waves, a deterministic explanation, and a canonical SHA-256. It is not a language model and does not run experiments. Every call is stateless.
+
+## Ways to run it
+
+- Free local/edge stdio MCP server: `python3 voi_mcp_stdio.py` (Python 3.12, standard library only).
+- Free local batch CLI: `python3 voi_cli.py --input examples/demo_input.json`.
+- Hosted pay-per-call: `experiment-plan` mode of https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier, $0.10 per successful call on the Free tier (`experiment-plan`; $0.09 Bronze, $0.08 Silver, $0.07 Gold) plus the Actor start event. Invalid input is not charged this event.
+
+## How to call the hosted endpoint
+
+- MCP (Streamable HTTP): https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier
+- MCP tool name: balmy_carving--pptx-visual-layout-qa-verifier
+- MCP auth: Apify OAuth, or header "Authorization: Bearer <Apify API token>".
+- REST: POST https://api.apify.com/v2/actors/balmy_carving~pptx-visual-layout-qa-verifier/run-sync-get-dataset-items with the input JSON as the body and the same Authorization header.
+- Routing: "mode": "experiment-plan", or omitted mode with "hypotheses" and neither fileUrl nor fileBase64. "mode": "pptx" always runs the PowerPoint check.
+
+## Input
+
+- mode: "experiment-plan"
+- hypotheses, actions, experiments, design, agents, budget
+- operations (optional): submit_hypotheses_and_experiments, compute_evpi, score_experiment_evsi, score_information_gain, rank_next_experiments, select_experiment_batch, select_optimal_design, allocate_experiments_to_agents, explain_recommendation
+- options (optional): eig_log_base (e, 2, or 10), tol, exact_design_cap, float_digits
+
+## Local MCP tools
+
+submit_hypotheses_and_experiments, compute_evpi, score_experiment_evsi, score_information_gain, rank_next_experiments, select_experiment_batch, select_optimal_design, allocate_experiments_to_agents, explain_recommendation, experiment_plan_step.
